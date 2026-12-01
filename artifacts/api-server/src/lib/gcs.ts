@@ -6,7 +6,9 @@
  *   → Hem geliştirme hem üretim ortamında aynı şekilde çalışır.
  *
  * JSON verisi (yemekler, galeri, pizza, SEO…):  kv_store tablosunda.
- *   → GCS fallback: ilk okumada eski GCS verisini otomatik taşır.
+ *
+ * (Dosya adı "gcs" tarihsel: eskiden harici bir nesne depolaması (bucket) kullanılıyordu.
+ *  Artık dış bir depolama yok, her şey PostgreSQL'de.)
  */
 
 import { randomUUID } from "crypto";
@@ -68,32 +70,6 @@ export async function streamFile(gcsRelative: string, res: any): Promise<void> {
     return;
   }
 
-  // 2. GCS fallback — geçiş öncesi yüklenen eski dosyalar (üretimde çalışır)
-  try {
-    const { Client } = await import("@replit/object-storage");
-    const client = new Client({ bucketId: process.env.DEFAULT_OBJECT_STORAGE_BUCKET_ID });
-    const objectName = `quindici/${gcsRelative}`;
-    const existsResult = await client.exists(objectName);
-    if (existsResult.ok && existsResult.value) {
-      const dlResult = await client.downloadAsBytes(objectName);
-      if (dlResult.ok) {
-        const buffer = dlResult.value[0];
-        const ext = path.extname(filename).toLowerCase();
-        const mimeType = CONTENT_TYPES[ext] || "application/octet-stream";
-        // Veritabanına taşı — bir daha GCS'e gitme
-        const id = filename.replace(/\.[^.]+$/, "");
-        await db
-          .insert(fileStoreTable)
-          .values({ id, folder, filename, content: buffer.toString("base64"), mimeType })
-          .onConflictDoNothing();
-        res.set("Content-Type", mimeType);
-        res.set("Cache-Control", "public, max-age=31536000");
-        res.end(buffer);
-        return;
-      }
-    }
-  } catch { /* GCS geliştirme ortamında erişilemez — sorun değil */ }
-
   res.status(404).end();
 }
 
@@ -107,21 +83,6 @@ export async function readJSON<T>(key: string): Promise<T | null> {
     .where(eq(kvStoreTable.key, key))
     .limit(1);
   if (rows.length > 0) return rows[0].value as T;
-
-  // 2. GCS fallback — geçiş öncesi veri (üretimde çalışır, kv_store'a taşır)
-  try {
-    const { Client } = await import("@replit/object-storage");
-    const client = new Client({ bucketId: process.env.DEFAULT_OBJECT_STORAGE_BUCKET_ID });
-    const objectName = `quindici/data/${key}.json`;
-    const existsResult = await client.exists(objectName);
-    if (!existsResult.ok || !existsResult.value) return null;
-    const result = await client.downloadAsText(objectName);
-    if (!result.ok) return null;
-    const parsed = JSON.parse(result.value) as T;
-    await writeJSON(key, parsed); // kv_store'a taşı
-    return parsed;
-  } catch { /* GCS geliştirme ortamında erişilemez */ }
-
   return null;
 }
 
