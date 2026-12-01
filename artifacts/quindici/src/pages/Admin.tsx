@@ -1,11 +1,12 @@
 import { useState, useRef, useCallback, useEffect } from "react";
+import MenuAdmin from "@/components/admin/MenuAdmin";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Upload, LogOut, FileText, CheckCircle, AlertCircle,
   Trash2, Eye, EyeOff, Lock, User, UtensilsCrossed, Plus, Pencil, X, Image,
   CalendarCheck, Bell, BellOff, Phone, Mail, Users, Clock, Calendar,
   RefreshCw, ChevronLeft, ChevronRight,
-  ChevronUp, ChevronDown, Settings, Instagram, Copy, Search, MapPin, Megaphone,
+  ChevronUp, ChevronDown, Settings, Instagram, Copy, Search, MapPin, Megaphone, BookOpen,
 } from "lucide-react";
 
 const API = "/api";
@@ -58,7 +59,7 @@ interface Reservation {
   status: "neu" | "bestätigt" | "storniert";
 }
 
-type Tab = "mittagstisch" | "sonderaktion" | "gerichte" | "feiern" | "reservierungen" | "einstellungen" | "seo";
+type Tab = "mittagstisch" | "sonderaktion" | "speisekarte" | "gerichte" | "feiern" | "reservierungen" | "einstellungen" | "seo";
 
 const STATUS_LABELS: Record<Reservation["status"], string> = {
   neu: "Neu", bestätigt: "Bestätigt", storniert: "Storniert",
@@ -434,6 +435,7 @@ export default function Admin() {
                 ["mittagstisch", "PDF", "Mittagstisch PDF", FileText, 0],
                 ["sonderaktion", "Aktion", "Sonderaktion PDF", Megaphone, 0],
                 ["reservierungen", "Reserv.", "Reservierungen", CalendarCheck, newBadge],
+                ["speisekarte", "Karte", "Speisekarte", BookOpen, 0],
                 ["gerichte", "Gerichte", "Lieblingsgerichte", UtensilsCrossed, 0],
                 ["feiern", "Feiern", "Feiern & Events", CalendarCheck, 0],
                 ["einstellungen", "Einst.", "Einstellungen", Settings, 0],
@@ -640,6 +642,9 @@ export default function Admin() {
             </div>
           </>
         )}
+
+        {/* ── SPEISEKARTE ── */}
+        {tab === "speisekarte" && <MenuAdmin authedFetch={authedFetch} />}
 
         {/* ── GERICHTE ── */}
         {tab === "gerichte" && (

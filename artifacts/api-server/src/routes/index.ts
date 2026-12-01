@@ -11,6 +11,7 @@ import pizzaRouter from "./pizza";
 import filesRouter from "./files";
 import instagramRouter from "./instagram";
 import eventsRouter from "./events";
+import menuRouter from "./menu";
 
 const router: IRouter = Router();
 
@@ -35,5 +36,6 @@ router.use(pizzaRouter);
 router.use(filesRouter);
 router.use(instagramRouter);
 router.use(eventsRouter);
+router.use(menuRouter);
 
 export default router;
