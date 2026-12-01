@@ -6,7 +6,7 @@ import {
   Trash2, Eye, EyeOff, Lock, User, UtensilsCrossed, Plus, Pencil, X, Image,
   CalendarCheck, Bell, BellOff, Phone, Mail, Users, Clock, Calendar,
   RefreshCw, ChevronLeft, ChevronRight,
-  ChevronUp, ChevronDown, Settings, Instagram, Copy, Search, MapPin, Megaphone, BookOpen,
+  ChevronUp, ChevronDown, Settings, Instagram, Copy, Search, MapPin, Megaphone, BookOpen, PartyPopper,
 } from "lucide-react";
 
 const API = "/api";
@@ -426,10 +426,10 @@ export default function Admin() {
         </div>
       </div>
 
-      {/* Tabs — scrollable on mobile */}
-      <div className="border-b border-white/8 bg-[#151515]">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6">
-          <div className="flex overflow-x-auto scrollbar-none -mb-px">
+      {/* Navigation — alle Bereiche auf einen Blick (Raster statt Scroll-Leiste) */}
+      <nav aria-label="Admin-Bereiche" className="border-b border-white/8 bg-[#151515]">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-3 sm:py-4">
+          <div className="grid grid-cols-4 gap-1.5 sm:gap-2.5">
             {(
               [
                 ["mittagstisch", "PDF", "Mittagstisch PDF", FileText, 0],
@@ -437,25 +437,28 @@ export default function Admin() {
                 ["reservierungen", "Reserv.", "Reservierungen", CalendarCheck, newBadge],
                 ["speisekarte", "Karte", "Speisekarte", BookOpen, 0],
                 ["gerichte", "Gerichte", "Lieblingsgerichte", UtensilsCrossed, 0],
-                ["feiern", "Feiern", "Feiern & Events", CalendarCheck, 0],
+                ["feiern", "Feiern", "Feiern & Events", PartyPopper, 0],
                 ["einstellungen", "Einst.", "Einstellungen", Settings, 0],
                 ["seo", "SEO", "SEO & Analytics", Search, 0],
               ] as const
-            ).map(([id, shortLabel, fullLabel, Icon, badge]) => (
-              <button key={id} onClick={() => handleTabChange(id as Tab)}
-                className={`relative flex items-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-3.5 sm:py-4 text-[11px] sm:text-xs uppercase tracking-widest font-semibold border-b-2 transition-colors whitespace-nowrap shrink-0 ${tab === id ? "border-[#c5a485] text-[#c5a485]" : "border-transparent text-zinc-500 hover:text-zinc-300"}`}>
-                <Icon className="w-3.5 h-3.5 shrink-0" />
-                <span className="sm:hidden">{shortLabel}</span>
-                <span className="hidden sm:inline">{fullLabel}</span>
-                {badge > 0 && (
-                  <span className="px-1.5 py-0.5 text-[10px] font-bold rounded-full text-black leading-none"
-                    style={{ backgroundColor: GOLD }}>{badge}</span>
-                )}
-              </button>
-            ))}
+            ).map(([id, shortLabel, fullLabel, Icon, badge]) => {
+              const active = tab === id;
+              return (
+                <button key={id} onClick={() => handleTabChange(id as Tab)} aria-current={active ? "page" : undefined}
+                  className={`relative flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2.5 min-h-[56px] sm:min-h-[48px] px-1.5 sm:px-4 rounded-xl border text-[11px] sm:text-[13px] font-semibold leading-tight transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c5a485]/60 ${active ? "bg-[#c5a485]/15 border-[#c5a485]/50 text-[#c5a485] shadow-[0_4px_18px_-6px_rgba(197,164,133,0.45)]" : "bg-white/[0.03] border-white/8 text-zinc-400 hover:text-white hover:bg-white/[0.07] hover:border-white/20"}`}>
+                  <Icon className="w-4 h-4 shrink-0" />
+                  <span className="sm:hidden">{shortLabel}</span>
+                  <span className="hidden sm:inline truncate">{fullLabel}</span>
+                  {badge > 0 && (
+                    <span className="absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1.5 flex items-center justify-center text-[10px] font-bold rounded-full text-black leading-none ring-2 ring-[#151515]"
+                      style={{ backgroundColor: GOLD }}>{badge}</span>
+                  )}
+                </button>
+              );
+            })}
           </div>
         </div>
-      </div>
+      </nav>
 
       {/* Content */}
       <div className="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
