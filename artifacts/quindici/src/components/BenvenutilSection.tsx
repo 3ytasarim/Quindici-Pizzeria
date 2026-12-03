@@ -96,20 +96,18 @@ export default function BenvenutilSection() {
             className="space-y-5 text-stone-600 text-base leading-relaxed"
           >
             <p>
-              Bei Quindici Trattoria Pizzeria erwartet Dich italienische Küche mit Herz. Von
-              knuspriger Pizza über hausgemachte Pasta, frische Salate, Antipasti,
-              Fleischgerichte und Fischspezialitäten bis hin zu ausgewählten saisonalen
-              Empfehlungen bereiten wir unsere Speisen mit viel Leidenschaft, frischen
-              Zutaten und Liebe zum Detail zu.
+              Benvenuti! Gastgeber Carlo freut sich über jedes neue und jedes vertraute
+              Gesicht. Für einen Plausch am Tisch nimmt er sich gerne Zeit.
             </p>
             <p>
-              Ob gemütliches Abendessen, entspannte Mittagspause, Familienessen, Treffen mit
-              Freunden oder ein besonderer Anlass – bei Quindici sollst Du dich vom ersten
-              Moment an willkommen fühlen.
+              In der Küche kocht Sebastiano mit Leidenschaft. Freu Dich auf knusprige Pizza,
+              hausgemachte Pasta, Antipasti und frische Salate. Dazu kommen Fleisch- und
+              Fischgerichte und Sebastianos saisonale Empfehlungen.
             </p>
             <p>
-              Unser Ziel ist es, die traditionelle italienische Gastfreundschaft mit
-              hochwertigen Zutaten und authentischen Rezepten zu verbinden.
+              Komm zum Mittagessen vorbei, triff Dich abends mit Freunden oder feiere mit
+              uns. Ob Geburtstag, Familienfest oder Firmenfeier – Carlo und das
+              Quindici-Team freuen sich auf Dich und Deine Gäste!
             </p>
           </motion.div>
 
