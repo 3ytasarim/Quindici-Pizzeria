@@ -96,6 +96,9 @@ export default function BenvenutilSection() {
             className="space-y-5 text-stone-600 text-base leading-relaxed"
           >
             <p>
+              <span className="block font-semibold text-stone-800">
+                Quindici – Dein italienisches Restaurant in Ludwigsburg
+              </span>{" "}
               Benvenuti! Gastgeber Carlo freut sich über jedes neue und jedes vertraute
               Gesicht. Für einen Plausch am Tisch nimmt er sich gerne Zeit.
             </p>
